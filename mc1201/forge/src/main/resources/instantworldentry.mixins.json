@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "com.kuronami.instantworldentry.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "minVersion": "0.8",
+  "client": [
+    "ReceivingLevelScreenMixin",
+    "ClientPacketListenerMixin",
+    "MinecraftMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

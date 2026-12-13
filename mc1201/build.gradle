@@ -1,0 +1,6 @@
+plugins {
+    id 'net.neoforged.moddev.legacyforge' version '2.0.77' apply(false)
+}
+
+def mixinRequireFile = file('mixin-require.txt')
+ext.mixin_require = (mixinRequireFile.exists() ? mixinRequireFile : file('../mixin-require.txt')).text.trim()
