@@ -7,7 +7,6 @@ import net.minecraft.client.gui.screens.ReceivingLevelScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -15,15 +14,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 /**
  * 1.20.1: after the vanilla tick, close early only when the state machine
  * says so. Chunk readiness mirrors the vanilla check (outside build height,
- * compiled chunk, spectator, dead); the packet flag is the screen's own
- * {@code loadingPacketsReceived} field. The screen is never closed while
+ * compiled chunk, spectator, dead); the packet flag is recorded when
+ * {@code loadingPacketsReceived()} runs. The screen is never closed while
  * the player or the level is missing.
  */
 @Mixin(ReceivingLevelScreen.class)
 public abstract class ReceivingLevelScreenMixin {
-    @Shadow
-    private boolean loadingPacketsReceived;
-
     @Inject(method = "loadingPacketsReceived", at = @At("HEAD"))
     private void instantworldentry$packets(CallbackInfo ci) {
         EntryTransitionStateMachine.shared().recordPacketsReceived();
@@ -46,7 +42,7 @@ public abstract class ReceivingLevelScreenMixin {
         EntryTransitionStateMachine machine = EntryTransitionStateMachine.shared();
         EntryTransitionStateMachine.Decision decision = machine.evaluate(
                 InstantEntryConfig.current(), System.currentTimeMillis(),
-                this.loadingPacketsReceived, chunkReady, true);
+                machine.isPacketsReceived(), chunkReady, true);
         if (decision.shouldClose()) {
             ((Screen) (Object) this).onClose();
         }

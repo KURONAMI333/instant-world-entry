@@ -169,7 +169,8 @@ public final class EntryTransitionStateMachine {
         long elapsed = Math.max(0L, nowMs - startedAtMs);
         boolean packets = this.packetsReceived;
         boolean chunk = this.chunkReady;
-        boolean timeoutElapsed = elapsed >= cfg.getMaxWaitTimeoutMs();
+        long effectiveTimeoutMs = Math.max(cfg.getMaxWaitTimeoutMs(), cfg.getMinSafeWaitMs());
+        boolean timeoutElapsed = elapsed >= effectiveTimeoutMs;
         boolean minWaitElapsed = elapsed >= cfg.getMinSafeWaitMs();
 
         boolean shouldClose;
