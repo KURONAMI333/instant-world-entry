@@ -33,3 +33,11 @@ Client only: servers do not need this mod.
 ## Reporting a problem
 
 Use the comment section on the CurseForge project page, or send a message to [@kuronami333](https://x.com/kuronami333) on X. Please include the mod list and the log.
+
+## License
+
+[All Rights Reserved](LICENSE) — modpack inclusion welcome, no credit required.
+
+## Credits
+
+- Author: KURONAMI333

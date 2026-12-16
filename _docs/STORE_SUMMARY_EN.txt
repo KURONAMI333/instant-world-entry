@@ -1,0 +1,1 @@
+Closes the world-loading screen as soon as the chunks you need are ready, with a safe wait on first entry.
